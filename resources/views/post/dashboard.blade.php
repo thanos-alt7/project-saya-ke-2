@@ -86,6 +86,60 @@
                     @endforelse
                 </div>
 
+                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                    <h3 class="text-lg font-semibold mb-4">
+                        Cache Status
+                    </h3>
+
+                    <div class="space-y-3">
+                        <div class="flex justify-between border-b pb-3">
+                            <span>Experience</span>
+                            <span class="font-semibold {{ $experienceCacheStatus ? 'text-green-600' : 'text-red-600' }}">
+                                {{ $experienceCacheStatus ? 'Tersedia' : 'Kosong' }}
+                            </span>
+                        </div>
+
+                        <div class="flex justify-between">
+                            <span>Education</span>
+                            <span class="font-semibold {{ $educationCacheStatus ? 'text-green-600' : 'text-red-600' }}">
+                                {{ $educationCacheStatus ? 'Tersedia' : 'Kosong' }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <form action="{{ route('post.dashboard.cache.clear') }}" method="POST" class="mt-6">
+                        @csrf
+
+                        <button
+                            type="submit"
+                            class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg">
+                            Bersihkan Cache
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                    <h3 class="text-lg font-semibold mb-4">
+                        Queue Status
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="border rounded-lg p-4">
+                            <p class="text-gray-600">Pending Jobs</p>
+                            <p class="text-2xl font-bold text-blue-600">
+                                {{ $pendingJobs }}
+                            </p>
+                        </div>
+
+                        <div class="border rounded-lg p-4">
+                            <p class="text-gray-600">Failed Jobs</p>
+                            <p class="text-2xl font-bold text-red-600">
+                                {{ $failedJobs }}
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
 
         </div>

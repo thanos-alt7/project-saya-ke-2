@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\{Category, Project, Skill, Technology, Contact};
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 
 class DashboardController extends Controller
 {
@@ -41,6 +43,23 @@ class DashboardController extends Controller
 
             // Jumlah project pada setiap kategori
             'categories' => Category::withCount('projects')->get(),
+
+            // Status Cache Experience dan Education
+            'experienceCacheStatus' => Cache::has('portfolio.experiences'),
+            'educationCacheStatus' => Cache::has('portfolio.educations'),
+
+            // Statistik Queue
+            'pendingJobs' => DB::table('jobs')->count(),
+            'failedJobs' => DB::table('failed_jobs')->count(),
         ]);
+    }
+
+    public function clearCache()
+    {
+        Cache::forget('portfolio.experiences');
+        Cache::forget('portfolio.educations');
+
+        return redirect()->route('post.dashboard.index')
+            ->with('success', 'Cache berhasil dibersihkan!');
     }
 }

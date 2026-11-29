@@ -21,6 +21,8 @@ class SendContactNotification implements ShouldQueue
 
     public function handle(): void
     {
+        // throw new \Exception('Simulasi Job gagal');
+
         sleep(3);
 
         Log::info('Contact notification sent for ID: ' . $this->contact->id);

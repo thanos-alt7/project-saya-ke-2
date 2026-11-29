@@ -7,6 +7,8 @@ use App\Models\Category;
 use App\Models\Skill;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use App\Models\Experience;
+use App\Models\Education;
 
 class PortfolioController extends Controller
 {
@@ -100,6 +102,27 @@ class PortfolioController extends Controller
             Skill::orderBy('name')->get()
         );
 
-        return view('portofolio.home', compact('featured', 'skills'));
+        // Cache Experience
+        $experiences = Cache::remember(
+            'portfolio.experiences',
+            3600,
+            fn() =>
+            Experience::orderByDesc('start_date')->get()
+        );
+
+        // Cache Education
+        $educations = Cache::remember(
+            'portfolio.educations',
+            3600,
+            fn() =>
+            Education::orderByDesc('start_date')->get()
+        );
+
+        return view('portofolio.home', compact(
+            'featured',
+            'skills',
+            'experiences',
+            'educations'
+        ));
     }
 }

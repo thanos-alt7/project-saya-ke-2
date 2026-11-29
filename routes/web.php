@@ -24,6 +24,8 @@ Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
     })->middleware('admin')->name('admin-test');
 
     Route::resource('dashboard', DashboardController::class);
+    Route::post('/dashboard/cache/clear', [DashboardController::class, 'clearCache'])
+        ->name('dashboard.cache.clear');
     Route::resource('projects', ProjectController::class);
 
     Route::post(
