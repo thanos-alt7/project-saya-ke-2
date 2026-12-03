@@ -13,7 +13,7 @@ use App\Http\Controllers\ContactAdminController;
 Route::get('/', [PortfolioController::class, 'home'])
     ->name('home');
 
-Route::prefix('post')->name('post.')->middleware('auth')->group(function () {
+Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(function () {
 
     Route::get('/profile-saya', function () {
         return view('post.profile-saya');

@@ -6,10 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\Category;
 use App\Models\ProjectImage;
 use App\Models\Skill;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class Project extends Model
 {
-
+    use HasFactory;
     protected $fillable = [
         'name',
         'slug',
