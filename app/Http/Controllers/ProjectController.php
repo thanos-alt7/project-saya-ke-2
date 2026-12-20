@@ -56,9 +56,11 @@ class ProjectController extends Controller
             'thumbnail'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
             'skills'            => 'nullable|array',
             'skills.*'          => 'exists:skills,id',
+            'is_featured'       => 'nullable|boolean',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
+        $validated['is_featured'] = $request->boolean('is_featured');
 
         $skillIds = $validated['skills'] ?? [];
         unset($validated['skills']);
@@ -105,9 +107,11 @@ class ProjectController extends Controller
             'thumbnail'         => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048|dimensions:min_width=400,min_height=300',
             'skills'            => 'nullable|array',
             'skills.*'          => 'exists:skills,id',
+            'is_featured'       => 'nullable|boolean',
         ]);
 
         $validated['slug'] = Str::slug($validated['name']);
+        $validated['is_featured'] = $request->boolean('is_featured');
         $skillIds = $validated['skills'] ?? [];
         unset($validated['skills']);
 

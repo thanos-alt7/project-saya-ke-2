@@ -113,6 +113,24 @@
                     @enderror
                 </div>
 
+                {{-- Featured Project --}}
+                <div class="mb-4">
+                    <label class="flex items-center gap-2">
+                        <input
+                            type="checkbox"
+                            name="is_featured"
+                            value="1"
+                            @checked(old('is_featured', false))
+                            class="rounded border-gray-300 text-indigo-600">
+
+                        <span>Jadikan Featured Project</span>
+                    </label>
+
+                    <p class="text-gray-500 text-sm mt-1">
+                        Project yang dipilih akan ditampilkan di halaman Home.
+                    </p>
+                </div>
+
                 {{-- Project URL --}}
                 <div class="mb-4">
                     <label>Project URL</label>

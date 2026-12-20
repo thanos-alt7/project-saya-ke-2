@@ -9,6 +9,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\SkillController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\ContactAdminController;
+use App\Http\Controllers\CategoryController;
 
 Route::get('/', [PortfolioController::class, 'home'])
     ->name('home');
@@ -21,11 +22,14 @@ Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(funct
 
     Route::get('/admin-test', function () {
         return 'Selamat datang, Admin!';
-    })->middleware('admin')->name('admin-test');
+    })->name('admin-test');
 
-    Route::resource('dashboard', DashboardController::class);
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+        ->name('dashboard.index');
+
     Route::post('/dashboard/cache/clear', [DashboardController::class, 'clearCache'])
         ->name('dashboard.cache.clear');
+
     Route::resource('projects', ProjectController::class);
 
     Route::post(
@@ -43,6 +47,12 @@ Route::prefix('post')->name('post.')->middleware(['auth', 'admin'])->group(funct
 
     Route::resource('contacts', ContactAdminController::class)
         ->only(['index', 'show']);
+
+    Route::resource('skills', SkillController::class)
+        ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+
+    Route::resource('categories', CategoryController::class)
+        ->except(['show']);
 });
 
 Route::get('/dashboard', function () {
@@ -53,7 +63,6 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-    Route::resource('skills', SkillController::class)->only(['index', 'edit', 'update']);
 });
 
 Route::get('/projects', [PortfolioController::class, 'projects'])

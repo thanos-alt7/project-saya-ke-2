@@ -14,6 +14,13 @@
             </div>
             @endif
 
+            <div class="flex justify-end mb-4">
+                <a href="{{ route('post.skills.create') }}"
+                    class="inline-flex items-center bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded">
+                    + Tambah Skill
+                </a>
+            </div>
+
             <div class="bg-white rounded-lg shadow overflow-hidden">
                 <table class="w-full text-left">
                     <thead>
@@ -31,10 +38,29 @@
                             </td>
 
                             <td class="p-4 text-center">
-                                <a href="{{ route('skills.edit', $skill->id) }}"
-                                    class="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded">
-                                    Edit
-                                </a>
+                                <div class="flex items-center justify-center gap-2">
+
+                                    {{-- Tombol Edit --}}
+                                    <a href="{{ route('post.skills.edit', $skill->id) }}"
+                                        class="inline-flex items-center bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded">
+                                        Edit
+                                    </a>
+
+                                    {{-- Tombol Hapus --}}
+                                    <form action="{{ route('post.skills.destroy', $skill->id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus skill ini?')">
+
+                                        @csrf
+                                        @method('DELETE')
+
+                                        <button type="submit"
+                                            class="inline-flex items-center bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded">
+                                            Hapus
+                                        </button>
+                                    </form>
+
+                                </div>
                             </td>
                         </tr>
                         @empty

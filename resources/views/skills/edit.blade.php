@@ -7,7 +7,7 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4">
-            <form action="{{ route('skills.update', $skill->id) }}"
+            <form action="{{ route('post.skills.update', $skill->id) }}"
                 method="POST"
                 class="bg-white p-6 rounded-lg shadow">
 

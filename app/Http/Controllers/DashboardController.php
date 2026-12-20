@@ -58,6 +58,8 @@ class DashboardController extends Controller
     {
         Cache::forget('portfolio.experiences');
         Cache::forget('portfolio.educations');
+        Cache::forget('portfolio.featured');
+        Cache::forget('portfolio.skills');
 
         return redirect()->route('post.dashboard.index')
             ->with('success', 'Cache berhasil dibersihkan!');

@@ -1,0 +1,51 @@
+
+services:
+  app:
+    build: .
+    container_name: portfolio-app
+    ports:
+      - "8012:80"
+    env_file:
+      - .env.production
+    volumes:
+      - storage-data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  queue:
+    build: .
+    container_name: portfolio-queue
+    command: php artisan queue:work --sleep=3 --tries=3 --max-time=3600
+    env_file:
+      - .env.production
+    volumes:
+      - storage-data:/var/www/html/storage
+    depends_on:
+      db:
+        condition: service_healthy
+      app:
+        condition: service_started
+    restart: unless-stopped
+
+  db:
+    image: mariadb:11.4
+    container_name: portfolio-db
+    environment:
+      MARIADB_DATABASE: ${DB_DATABASE:-portfolio}
+      MARIADB_USER: ${DB_USERNAME:-portfolio_user}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?DB_ROOT_PASSWORD must be set}
+    volumes:
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  storage-data:

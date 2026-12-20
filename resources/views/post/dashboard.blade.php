@@ -8,6 +8,17 @@
 
     <div class="py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            @if (session('success'))
+            <div class="mb-6 bg-green-100 text-green-700 px-4 py-3 rounded-lg">
+                {{ session('success') }}
+            </div>
+            @endif
+
+            @if (session('error'))
+            <div class="mb-6 bg-red-100 text-red-700 px-4 py-3 rounded-lg">
+                {{ session('error') }}
+            </div>
+            @endif
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
                 <x-stat-card label="Total Projects" :value="$totalProjects" />
@@ -52,6 +63,29 @@
 
                 <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-lg font-semibold mb-4">
+                        Project Terbaru
+                    </h3>
+
+                    @forelse ($latestProjects as $project)
+                    <div class="flex justify-between items-center border-b py-3">
+                        <div>
+                            <p class="font-medium">{{ $project->name }}</p>
+                            <p class="text-sm text-gray-500">
+                                {{ $project->category->name ?? 'Tanpa Kategori' }}
+                            </p>
+                        </div>
+
+                        <span class="text-sm {{ $project->status === 'published' ? 'text-green-600' : 'text-yellow-600' }}">
+                            {{ ucfirst($project->status) }}
+                        </span>
+                    </div>
+                    @empty
+                    <p>Belum ada project.</p>
+                    @endforelse
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-lg font-semibold mb-4">
                         Skill Teratas
                     </h3>
 
@@ -86,7 +120,7 @@
                     @endforelse
                 </div>
 
-                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-lg font-semibold mb-4">
                         Cache Status
                     </h3>
@@ -118,7 +152,7 @@
                     </form>
                 </div>
 
-                <div class="bg-white rounded-lg shadow-md p-6 mt-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
                     <h3 class="text-lg font-semibold mb-4">
                         Queue Status
                     </h3>
